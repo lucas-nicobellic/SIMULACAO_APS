@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Epic Games Store - Conquistas</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #0f0f0f;
+  color: #e0e0e0;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Header Styles */
+.header {
+  background-color: #18181b;
+  border-bottom: 1px solid #27272a;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0 24px;
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-box {
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.logo-text {
+  height: 155%;
+  width: auto;
+}
+
+.back-button {
+  background: transparent;
+  border: 1px solid #3f3f46;
+  color: #e0e0e0;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.back-button:hover {
+  background-color: #27272a;
+  border-color: #52525b;
+}
+
+.search-container {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #71717a;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 12px 10px 40px;
+  background-color: #27272a;
+  border: 1px solid #3f3f46;
+  border-radius: 6px;
+  color: #e0e0e0;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #52525b;
+  background-color: #2d2d30;
+}
+
+.search-input::placeholder {
+  color: #71717a;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-link {
+  padding: 8px 16px;
+  color: #a1a1aa;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.nav-link:hover {
+  color: #e0e0e0;
+  background-color: #27272a;
+}
+
+.nav-link.active {
+  color: #ffffff;
+  background-color: #3f3f46;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-link {
+  color: #a1a1aa;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.header-link:hover {
+  color: #e0e0e0;
+}
+
+.icon-button {
+  background: transparent;
+  border: 1px solid #3f3f46;
+  color: #e0e0e0;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.icon-button:hover {
+  background-color: #27272a;
+  border-color: #52525b;
+}
+
+.notification-button {
+  position: relative;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: #ef4444;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 10px;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* Main Content */
+.main-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.achievements-header {
+  margin-bottom: 40px;
+}
+
+.page-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  font-size: 16px;
+  color: #a1a1aa;
+}
+
+/* Stats Container */
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 48px;
+}
+
+.stat-card {
+  background-color: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.2s;
+}
+
+.stat-card:hover {
+  border-color: #3f3f46;
+  transform: translateY(-2px);
+}
+
+.stat-icon {
+  font-size: 32px;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #27272a;
+  border-radius: 10px;
+}
+
+.stat-info {
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #a1a1aa;
+}
+
+/* Games Section */
+.games-section {
+  margin-bottom: 48px;
+}
+
+.section-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.game-card {
+  background-color: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.game-card:hover {
+  border-color: #3f3f46;
+  transform: translateY(-4px);
+}
+
+.game-image {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+}
+
+.game-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.game-card:hover .game-overlay {
+  opacity: 1;
+}
+
+.view-details-btn {
+  padding: 10px 24px;
+  background-color: #ffffff;
+  color: #0f0f0f;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.view-details-btn:hover {
+  background-color: #e0e0e0;
+  transform: scale(1.05);
+}
+
+.game-info {
+  padding: 20px;
+}
+
+.game-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.achievement-progress {
+  margin-bottom: 12px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background-color: #27272a;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  border-radius: 3px;
+  transition: width 0.3s;
+}
+
+.progress-text {
+  font-size: 13px;
+  color: #a1a1aa;
+}
+
+.achievement-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.achievement-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #e0e0e0;
+}
+
+.achievement-count svg {
+  color: #fbbf24;
+}
+
+.last-played {
+  color: #71717a;
+}
+
+/* Recent Achievements */
+.recent-achievements-section {
+  margin-bottom: 48px;
+}
+
+.recent-achievements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recent-achievement-item {
+  background-color: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.2s;
+}
+
+.recent-achievement-item:hover {
+  border-color: #3f3f46;
+  transform: translateX(4px);
+}
+
+.achievement-icon {
+  font-size: 28px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #27272a;
+  border-radius: 10px;
+}
+
+.achievement-details {
+  flex: 1;
+}
+
+.achievement-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.achievement-game {
+  font-size: 14px;
+  color: #a1a1aa;
+}
+
+.achievement-date {
+  font-size: 13px;
+  color: #71717a;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .header-content {
+    flex-wrap: wrap;
+  }
+
+  .nav-menu {
+    order: 4;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .games-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    gap: 12px;
+  }
+
+  .search-container {
+    max-width: 100%;
+    order: 3;
+    width: 100%;
+  }
+
+  .header-link {
+    display: none;
+  }
+
+  .page-title {
+    font-size: 28px;
+  }
+
+  .stats-container {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+  </style>
+  <!-- Titulo e o menu superior -->
+  <header class="header">
+    <div class="header-content">
+      <div class="header-left">
+        <div class="logo">
+          <div class="logo-box">
+            <img class="logo-text" src="https://logos-world.net/wp-content/uploads/2021/12/Epic-Games-Logo.png" alt="logo">
+          </div>
+        </div>
+        <a href="index.html"><button  class="back-button">←</button></a>
+      </div>
+      <div class="search-container">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input type="text" placeholder="Pesquisar loja" class="search-input">
+      </div>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Descobrir</a>
+        <a href="https://store.epicgames.com/pt-BR/browse?sortBy=releaseDate&sortDir=DESC&category=Game&count=40" class="nav-link">Navegar</a>
+        <a href="https://store.epicgames.com/pt-BR/news" class="nav-link">Novidades</a>
+        <a href="conquista.html" class="nav-link active">Conquistas</a>
+      </nav>
+      <div class="header-right">
+        <a href="#" class="header-link">Lista de desejos</a>
+        <a href="#" class="header-link">Carrinho</a>
+        <button class="icon-button notification-button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notification-badge">0</span>
+        </button>
+        <button class="icon-button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Seção de Conquistas -->
+  <main class="main-content">
+    <div class="achievements-header">
+      <h1 class="page-title">Suas Conquistas</h1>
+      <p class="page-subtitle">Acompanhe seu progresso nos jogos da Epic Games Store</p>
+    </div>
+
+    <!-- Estatísticas Gerais -->
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-icon">🎮</div>
+        <div class="stat-info">
+          <div class="stat-value">12</div>
+          <div class="stat-label">Jogos Jogados</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-info">
+          <div class="stat-value">248</div>
+          <div class="stat-label">Conquistas Desbloqueadas</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-info">
+          <div class="stat-value">67%</div>
+          <div class="stat-label">Taxa de Conclusão</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-info">
+          <div class="stat-value">15</div>
+          <div class="stat-label">Dias de Sequência</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid de Jogos com Conquistas -->
+    <div class="games-section">
+      <h2 class="section-title">Seus Jogos</h2>
+      
+      <div class="games-grid">
+        <!-- Jogo 1 -->
+        <div class="game-card">
+          <div class="game-image">
+            <img src="https://files.tecnoblog.net/wp-content/uploads/2018/06/fortnite-jogo-epic-games.jpg" alt="Fortnite">
+            <div class="game-overlay">
+              <button class="view-details-btn">Ver Detalhes</button>
+            </div>
+          </div>
+          <div class="game-info">
+            <h3 class="game-title">Fortnite</h3>
+            <div class="achievement-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 85%"></div>
+              </div>
+              <span class="progress-text">85% Completo</span>
+            </div>
+            <div class="achievement-stats">
+              <div class="achievement-count">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+                <span>34/40 Conquistas</span>
+              </div>
+              <span class="last-played">Jogado há 2 dias</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jogo 2 -->
+        <div class="game-card">
+          <div class="game-image">
+            <img src="https://us-west-2-epicgames.graphassets.com/cm84mjx3f0a0j08n79wol8l1l/resize=fit:clip,height:720,width:1280/quality=value:50/output=format:webp/cmesd0fcd6yoq0cn5qpng3ea5" alt="Rocket League">
+            <div class="game-overlay">
+              <button class="view-details-btn">Ver Detalhes</button>
+            </div>
+          </div>
+          <div class="game-info">
+            <h3 class="game-title">Rocket League</h3>
+            <div class="achievement-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 92%"></div>
+              </div>
+              <span class="progress-text">92% Completo</span>
+            </div>
+            <div class="achievement-stats">
+              <div class="achievement-count">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+                <span>46/50 Conquistas</span>
+              </div>
+              <span class="last-played">Jogado há 1 dia</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jogo 3 -->
+        <div class="game-card">
+          <div class="game-image">
+            <img src="https://cdn2.unrealengine.com/fgss04-keyart-offerimagelandscape-2560x1440-2560x1440-89c8edd4ffe307f5d760f286a28c3404-2560x1440-e9d811eebce7.jpg" alt="Fall Guys">
+            <div class="game-overlay">
+              <button class="view-details-btn">Ver Detalhes</button>
+            </div>
+          </div>
+          <div class="game-info">
+            <h3 class="game-title">Fall Guys</h3>
+            <div class="achievement-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 68%"></div>
+              </div>
+              <span class="progress-text">68% Completo</span>
+            </div>
+            <div class="achievement-stats">
+              <div class="achievement-count">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+                <span>27/40 Conquistas</span>
+              </div>
+              <span class="last-played">Jogado há 5 dias</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jogo 4 -->
+        <div class="game-card">
+          <div class="game-image">
+            <img src="https://images.ctfassets.net/wn7ipiv9ue5v/3yVDlCOrJnXMrb0yS4ea0y/0fa10a1920b6c6ddaa37b64e95d05cb0/GTAV_Gen9_MFT_Webstore_Hero_3840x2160_DELIV_opt__1_.jpg" alt="GTA V">
+            <div class="game-overlay">
+              <button class="view-details-btn">Ver Detalhes</button>
+            </div>
+          </div>
+          <div class="game-info">
+            <h3 class="game-title">Grand Theft Auto V</h3>
+            <div class="achievement-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 45%"></div>
+              </div>
+              <span class="progress-text">45% Completo</span>
+            </div>
+            <div class="achievement-stats">
+              <div class="achievement-count">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+                <span>36/80 Conquistas</span>
+              </div>
+              <span class="last-played">Jogado há 1 semana</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jogo 5 -->
+        <div class="game-card">
+          <div class="game-image">
+            <img src="https://cdn.mos.cms.futurecdn.net/BeyhFdCM2ugLQjX8vX7fuQ.jpg" alt="Cyberpunk 2077">
+            <div class="game-overlay">
+              <button class="view-details-btn">Ver Detalhes</button>
+            </div>
+          </div>
+          <div class="game-info">
+            <h3 class="game-title">Cyberpunk 2077</h3>
+            <div class="achievement-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 73%"></div>
+              </div>
+              <span class="progress-text">73% Completo</span>
+            </div>
+            <div class="achievement-stats">
+              <div class="achievement-count">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+                <span>44/60 Conquistas</span>
+              </div>
+              <span class="last-played">Jogado há 3 dias</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jogo 6 -->
+        <div class="game-card">
+          <div class="game-image">
+            <img src="https://store-images.s-microsoft.com/image/apps.14626.13589262686196899.12354b81-d410-4255-b6aa-9f9a68a694ae.dec2ecaf-85b7-4792-b5aa-13c1a3b31c5e?q=90&w=480&h=270" alt="Among Us">
+            <div class="game-overlay">
+              <button class="view-details-btn">Ver Detalhes</button>
+            </div>
+          </div>
+          <div class="game-info">
+            <h3 class="game-title">Among Us</h3>
+            <div class="achievement-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%"></div>
+              </div>
+              <span class="progress-text">100% Completo</span>
+            </div>
+            <div class="achievement-stats">
+              <div class="achievement-count">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+                <span>25/25 Conquistas</span>
+              </div>
+              <span class="last-played">Jogado há 2 semanas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conquistas Recentes -->
+    <div class="recent-achievements-section">
+      <h2 class="section-title">Conquistas Recentes</h2>
+      
+      <div class="recent-achievements-list">
+        <div class="recent-achievement-item">
+          <div class="achievement-icon">🏆</div>
+          <div class="achievement-details">
+            <h4 class="achievement-name">Vitória Royale</h4>
+            <p class="achievement-game">Fortnite</p>
+          </div>
+          <div class="achievement-date">Há 2 dias</div>
+        </div>
+
+        <div class="recent-achievement-item">
+          <div class="achievement-icon">⚡</div>
+          <div class="achievement-details">
+            <h4 class="achievement-name">Velocidade Máxima</h4>
+            <p class="achievement-game">Rocket League</p>
+          </div>
+          <div class="achievement-date">Há 1 dia</div>
+        </div>
+
+        <div class="recent-achievement-item">
+          <div class="achievement-icon">👑</div>
+          <div class="achievement-details">
+            <h4 class="achievement-name">Rei da Colina</h4>
+            <p class="achievement-game">Fall Guys</p>
+          </div>
+          <div class="achievement-date">Há 5 dias</div>
+        </div>
+
+        <div class="recent-achievement-item">
+          <div class="achievement-icon">💎</div>
+          <div class="achievement-details">
+            <h4 class="achievement-name">Colecionador</h4>
+            <p class="achievement-game">Cyberpunk 2077</p>
+          </div>
+          <div class="achievement-date">Há 3 dias</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
